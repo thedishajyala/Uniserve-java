@@ -1,0 +1,6 @@
+uploads/
+target/
+.idea/
+*.iml
+.tools/
+src/main/resources/application.yml

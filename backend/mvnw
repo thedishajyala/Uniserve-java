@@ -1,0 +1,17 @@
+#!/bin/sh
+# Maven wrapper — run ./mvnw instead of mvn
+set -e
+MAVEN_PROJECTBASEDIR="${MAVEN_BASEDIR:-$(cd "$(dirname "$0")" && pwd)}"
+WRAPPER_JAR="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.jar"
+WRAPPER_LAUNCHER=org.apache.maven.wrapper.MavenWrapperMain
+
+if [ -x "$MAVEN_PROJECTBASEDIR/.tools/apache-maven-3.9.6/bin/mvn" ]; then
+  exec "$MAVEN_PROJECTBASEDIR/.tools/apache-maven-3.9.6/bin/mvn" "$@"
+fi
+
+if [ -r "$WRAPPER_JAR" ]; then
+  exec java -classpath "$WRAPPER_JAR" "-Dmaven.multiModuleProjectDirectory=$MAVEN_PROJECTBASEDIR" $WRAPPER_LAUNCHER "$@"
+fi
+
+echo "Maven not found. Install with: brew install maven" >&2
+exit 1

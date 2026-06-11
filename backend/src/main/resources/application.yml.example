@@ -1,0 +1,24 @@
+server:
+  port: 5001
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb+srv://USER:PASSWORD@cluster.mongodb.net/uniserve?appName=Cluster0
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+
+uniserve:
+  jwt-secret: your_jwt_secret_here
+  university-email-domain: bennett.edu.in
+  client-url: http://localhost:5173
+  razorpay-key-id: rzp_test_xxxxx
+  razorpay-key-secret: xxxxx
+  uploads-dir: uploads
+  socket-port: 5001
+  allowed-origins:
+    - https://uniservebennett.vercel.app
+    - http://localhost:5173
+    - http://localhost:5174
